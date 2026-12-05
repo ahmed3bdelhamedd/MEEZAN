@@ -309,6 +309,7 @@
                 back_home: "← العودة إلى الصفحة الرئيسية للمشروع",
                 err_email: "البريد الإلكتروني غير صالح، يرجى كتابة إيميل صحيح.",
                 err_pass: "كلمة المرور ضعيفة! يجب أن تكون 8 خانات على الأقل وتحتوي على حرف كبير، حرف صغير، رقم، ورمز خاص.",
+                err_admin: "بيانات دخول المسؤول (Admin) غير صحيحة!",
                 btnText: "English 🌐"
             },
             en: {
@@ -337,6 +338,7 @@
                 back_home: "← Back to Project Home",
                 err_email: "Invalid email address format.",
                 err_pass: "Weak password! Must be at least 8 chars with uppercase, lowercase, number, and special character.",
+                err_admin: "Invalid Admin email or password!",
                 btnText: "العربية 🌐"
             }
         };
@@ -401,6 +403,7 @@
             event.preventDefault();
             const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
             const errorAlert = document.getElementById('errorAlert');
             const lang = localStorage.getItem('meezanLang') || 'ar';
 
@@ -418,11 +421,23 @@
                 return;
             }
 
+            // التحقق الخاص بحساب الأدمن فقط
+            const ADMIN_EMAIL = "admin@meezan.com";
+            const ADMIN_PASS = "Admin@2026";
+
+            if (role === 'admin') {
+                if (email !== ADMIN_EMAIL || password !== ADMIN_PASS) {
+                    errorAlert.innerText = authDict[lang].err_admin;
+                    errorAlert.style.display = 'block';
+                    return;
+                }
+            }
+
             errorAlert.style.display = 'none';
 
             localStorage.setItem('meezanLoggedIn', 'true');
+            localStorage.setItem('meezanRole', role);
 
-            const role = document.getElementById('role').value;
             if (role === 'admin') window.location.href = 'admin.html';
             else if (role === 'citizen') window.location.href = 'meezan.html';
             else window.location.href = 'dashboard.html';
